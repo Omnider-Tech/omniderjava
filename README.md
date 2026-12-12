@@ -83,3 +83,5 @@ Empty API key is allowed for OAuth bootstrap. Token endpoints are called without
 | `agents().list` | `GET /agents` |
 | `templates().list` / `retrieve` | `GET /templates`, `GET /templates/:id` |
 | `whatsappTemplates().list` / `retrieve` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
+
+`campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
