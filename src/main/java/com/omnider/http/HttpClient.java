@@ -69,6 +69,10 @@ public final class HttpClient {
     return request("PATCH", path, null, body, false);
   }
 
+  public Map<String, Object> delete(String path, Map<String, Object> query) {
+    return request("DELETE", path, query, null, false);
+  }
+
   public Map<String, Object> request(String method, String path, Map<String, Object> query, Map<String, Object> body) {
     return request(method, path, query, body, false);
   }
