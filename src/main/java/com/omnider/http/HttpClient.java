@@ -46,18 +46,31 @@ public final class HttpClient {
   }
 
   public Map<String, Object> get(String path, Map<String, Object> query) {
-    return request("GET", path, query, null);
+    return request("GET", path, query, null, false);
   }
 
   public Map<String, Object> post(String path, Map<String, Object> body) {
-    return request("POST", path, null, body);
+    return request("POST", path, null, body, false);
+  }
+
+  public Map<String, Object> postPublic(String path, Map<String, Object> body) {
+    return request("POST", path, null, body, true);
+  }
+
+  public String baseUri() {
+    return baseUri;
   }
 
   public Map<String, Object> put(String path, Map<String, Object> body) {
-    return request("PUT", path, null, body);
+    return request("PUT", path, null, body, false);
   }
 
   public Map<String, Object> request(String method, String path, Map<String, Object> query, Map<String, Object> body) {
+    return request(method, path, query, body, false);
+  }
+
+  public Map<String, Object> request(
+      String method, String path, Map<String, Object> query, Map<String, Object> body, boolean isPublic) {
     String uri = baseUri + "/" + path.replaceFirst("^/", "");
     String qs = buildQuery(query);
     if (!qs.isEmpty()) {
@@ -66,9 +79,11 @@ public final class HttpClient {
 
     Request.Builder builder = new Request.Builder()
         .url(uri)
-        .header("Accept", "application/json")
-        .header("Authorization", "Bearer " + apiKey)
-        .header("X-API-Token", apiKey);
+        .header("Accept", "application/json");
+    if (!isPublic && apiKey != null && !apiKey.isEmpty()) {
+      builder.header("Authorization", "Bearer " + apiKey);
+      builder.header("X-API-Token", apiKey);
+    }
 
     if (body != null) {
       builder.method(method, RequestBody.create(gson.toJson(body), JSON));

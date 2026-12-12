@@ -1,8 +1,8 @@
 package com.omnider;
 
-import com.omnider.error.OmniderException;
 import com.omnider.http.HttpClient;
 import com.omnider.resource.Contacts;
+import com.omnider.resource.OAuth;
 import okhttp3.OkHttpClient;
 
 /** Omnider REST API client. */
@@ -12,6 +12,7 @@ public final class OmniderClient {
   private final String apiKey;
   private final String baseUri;
   private final Contacts contacts;
+  private final OAuth oauth;
 
   public OmniderClient(String apiKey) {
     this(apiKey, DEFAULT_BASE_URI, null);
@@ -22,13 +23,11 @@ public final class OmniderClient {
   }
 
   public OmniderClient(String apiKey, String baseUri, OkHttpClient httpClient) {
-    if (apiKey == null || apiKey.isEmpty()) {
-      throw new OmniderException("Omnider API key must not be empty.");
-    }
-    this.apiKey = apiKey;
+    this.apiKey = apiKey == null ? "" : apiKey;
     this.baseUri = baseUri == null ? DEFAULT_BASE_URI : baseUri.replaceAll("/$", "");
-    HttpClient http = new HttpClient(this.baseUri, apiKey, httpClient);
+    HttpClient http = new HttpClient(this.baseUri, this.apiKey, httpClient);
     this.contacts = new Contacts(http);
+    this.oauth = new OAuth(http);
   }
 
   public String getApiKey() {
@@ -41,5 +40,9 @@ public final class OmniderClient {
 
   public Contacts contacts() {
     return contacts;
+  }
+
+  public OAuth oauth() {
+    return oauth;
   }
 }

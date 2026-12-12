@@ -2,9 +2,6 @@ package com.omnider;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import com.omnider.error.OmniderException;
 import org.junit.jupiter.api.Test;
 
 class OmniderClientTest {
@@ -17,7 +14,9 @@ class OmniderClientTest {
   }
 
   @Test
-  void rejectsEmptyApiKey() {
-    assertThrows(OmniderException.class, () -> new OmniderClient(""));
+  void allowsEmptyApiKeyForOAuthBootstrap() {
+    OmniderClient client = new OmniderClient("");
+    assertEquals("", client.getApiKey());
+    assertNotNull(client.oauth());
   }
 }

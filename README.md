@@ -54,3 +54,22 @@ mvn test
 | `contacts.upsert` | `PUT /contacts/update` |
 
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
+
+## OAuth (Authorization Code + PKCE)
+
+```text
+oauth().createAuthorizationUrl  → GET /oauth/authorize (URL + PKCE)
+oauth().exchangeCode              → POST /oauth/token (authorization_code)
+oauth().refresh                   → POST /oauth/token (refresh_token)
+```
+
+```java
+OmniderClient bootstrap = new OmniderClient("", "https://rest.omnider.com");
+var auth = bootstrap.oauth().createAuthorizationUrl(Map.of(
+    "client_id", "my-app",
+    "redirect_uri", "https://app.example.com/oauth/callback",
+    "scope", List.of("contacts:list")));
+// Store auth.get("state") and auth.get("code_verifier") until callback.
+```
+
+Empty API key is allowed for OAuth bootstrap. Token endpoints are called without auth headers.
