@@ -1,8 +1,13 @@
 package com.omnider;
 
 import com.omnider.http.HttpClient;
+import com.omnider.resource.Agents;
 import com.omnider.resource.Contacts;
+import com.omnider.resource.Departments;
+import com.omnider.resource.Labels;
 import com.omnider.resource.OAuth;
+import com.omnider.resource.Templates;
+import com.omnider.resource.WhatsappTemplates;
 import okhttp3.OkHttpClient;
 
 /** Omnider REST API client. */
@@ -13,6 +18,11 @@ public final class OmniderClient {
   private final String baseUri;
   private final Contacts contacts;
   private final OAuth oauth;
+  private final Labels labels;
+  private final Departments departments;
+  private final Agents agents;
+  private final Templates templates;
+  private final WhatsappTemplates whatsappTemplates;
 
   public OmniderClient(String apiKey) {
     this(apiKey, DEFAULT_BASE_URI, null);
@@ -28,6 +38,11 @@ public final class OmniderClient {
     HttpClient http = new HttpClient(this.baseUri, this.apiKey, httpClient);
     this.contacts = new Contacts(http);
     this.oauth = new OAuth(http);
+    this.labels = new Labels(http);
+    this.departments = new Departments(http);
+    this.agents = new Agents(http);
+    this.templates = new Templates(http);
+    this.whatsappTemplates = new WhatsappTemplates(http);
   }
 
   public String getApiKey() {
@@ -44,5 +59,25 @@ public final class OmniderClient {
 
   public OAuth oauth() {
     return oauth;
+  }
+
+  public Labels labels() {
+    return labels;
+  }
+
+  public Departments departments() {
+    return departments;
+  }
+
+  public Agents agents() {
+    return agents;
+  }
+
+  public Templates templates() {
+    return templates;
+  }
+
+  public WhatsappTemplates whatsappTemplates() {
+    return whatsappTemplates;
   }
 }

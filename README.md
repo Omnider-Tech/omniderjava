@@ -73,3 +73,13 @@ var auth = bootstrap.oauth().createAuthorizationUrl(Map.of(
 ```
 
 Empty API key is allowed for OAuth bootstrap. Token endpoints are called without auth headers.
+
+## Catalog resources (GET)
+
+| Method | HTTP |
+|--------|------|
+| `labels().list` | `GET /labels` |
+| `departments().list` | `GET /departments` |
+| `agents().list` | `GET /agents` |
+| `templates().list` / `retrieve` | `GET /templates`, `GET /templates/:id` |
+| `whatsappTemplates().list` / `retrieve` | `GET /whatsapp-templates`, `GET /whatsapp-templates/:id` |
