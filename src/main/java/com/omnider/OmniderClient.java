@@ -8,6 +8,7 @@ import com.omnider.resource.Campaigns;
 import com.omnider.resource.Channels;
 import com.omnider.resource.Contacts;
 import com.omnider.resource.Departments;
+import com.omnider.resource.Emails;
 import com.omnider.resource.Labels;
 import com.omnider.resource.Messages;
 import com.omnider.resource.OAuth;
@@ -33,6 +34,7 @@ public final class OmniderClient {
   private final Appointments appointments;
   private final Calls calls;
   private final Messages messages;
+  private final Emails emails;
 
   public OmniderClient(String apiKey) {
     this(apiKey, DEFAULT_BASE_URI, null);
@@ -58,6 +60,7 @@ public final class OmniderClient {
     this.appointments = new Appointments(http);
     this.calls = new Calls(http);
     this.messages = new Messages(http);
+    this.emails = new Emails(http);
   }
 
   public String getApiKey() {
@@ -114,5 +117,9 @@ public final class OmniderClient {
 
   public Messages messages() {
     return messages;
+  }
+
+  public Emails emails() {
+    return emails;
   }
 }
