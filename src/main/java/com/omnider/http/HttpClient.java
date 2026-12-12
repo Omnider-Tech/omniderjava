@@ -65,6 +65,10 @@ public final class HttpClient {
     return request("PUT", path, null, body, false);
   }
 
+  public Map<String, Object> patch(String path, Map<String, Object> body) {
+    return request("PATCH", path, null, body, false);
+  }
+
   public Map<String, Object> request(String method, String path, Map<String, Object> query, Map<String, Object> body) {
     return request(method, path, query, body, false);
   }
