@@ -3,11 +3,13 @@ package com.omnider;
 import com.omnider.http.HttpClient;
 import com.omnider.resource.Agents;
 import com.omnider.resource.Appointments;
+import com.omnider.resource.Calls;
 import com.omnider.resource.Campaigns;
 import com.omnider.resource.Channels;
 import com.omnider.resource.Contacts;
 import com.omnider.resource.Departments;
 import com.omnider.resource.Labels;
+import com.omnider.resource.Messages;
 import com.omnider.resource.OAuth;
 import com.omnider.resource.Templates;
 import com.omnider.resource.WhatsappTemplates;
@@ -29,6 +31,8 @@ public final class OmniderClient {
   private final Campaigns campaigns;
   private final Channels channels;
   private final Appointments appointments;
+  private final Calls calls;
+  private final Messages messages;
 
   public OmniderClient(String apiKey) {
     this(apiKey, DEFAULT_BASE_URI, null);
@@ -52,6 +56,8 @@ public final class OmniderClient {
     this.campaigns = new Campaigns(http);
     this.channels = new Channels(http);
     this.appointments = new Appointments(http);
+    this.calls = new Calls(http);
+    this.messages = new Messages(http);
   }
 
   public String getApiKey() {
@@ -100,5 +106,13 @@ public final class OmniderClient {
 
   public Appointments appointments() {
     return appointments;
+  }
+
+  public Calls calls() {
+    return calls;
+  }
+
+  public Messages messages() {
+    return messages;
   }
 }
