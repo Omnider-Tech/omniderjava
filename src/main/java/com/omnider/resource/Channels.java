@@ -38,4 +38,52 @@ public final class Channels {
     return http.get(
         "/channels/" + URLEncoder.encode(id, StandardCharsets.UTF_8) + "/connection", null);
   }
+
+  public Map<String, Object> ai(String id) {
+    return http.get(aiPath(id), null);
+  }
+
+  public Map<String, Object> updateAi(String id, Map<String, Object> body) {
+    return http.patch(aiPath(id), body);
+  }
+
+  public Map<String, Object> persona(String id) {
+    return http.get(personaPath(id), null);
+  }
+
+  public Map<String, Object> updatePersona(String id, Map<String, Object> body) {
+    return http.patch(personaPath(id), body);
+  }
+
+  public Map<String, Object> autoLabel(String id) {
+    return http.get(autoLabelPath(id), null);
+  }
+
+  public Map<String, Object> updateAutoLabel(String id, Map<String, Object> body) {
+    return http.patch(autoLabelPath(id), body);
+  }
+
+  public Map<String, Object> sessionReminder(String id) {
+    return http.get(sessionReminderPath(id), null);
+  }
+
+  public Map<String, Object> updateSessionReminder(String id, Map<String, Object> body) {
+    return http.patch(sessionReminderPath(id), body);
+  }
+
+  private static String aiPath(String id) {
+    return "/channels/" + URLEncoder.encode(id, StandardCharsets.UTF_8) + "/ai";
+  }
+
+  private static String personaPath(String id) {
+    return aiPath(id) + "/persona";
+  }
+
+  private static String autoLabelPath(String id) {
+    return aiPath(id) + "/auto-label";
+  }
+
+  private static String sessionReminderPath(String id) {
+    return aiPath(id) + "/session-reminder";
+  }
 }
